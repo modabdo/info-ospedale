@@ -1,0 +1,23 @@
+
+TurnoMedico
+
+Contiene le singole fasce lavorative inserite dal responsabile dei turni.
+
+Campo	Tipo	Vincoli	Descrizione
+IdTurno	INT	PK, AUTO_INCREMENT	Identificativo univoco del turno
+IdMedico	INT	FK -> Medico.IdMedico	Medico a cui appartiene il turno
+DataTurno	DATE	NOT NULL	Giorno del turno (es. 2026-12-15)
+OraInizio	TIME	NOT NULL	Orario di inizio (es. 08:00:00)
+OraFine	TIME	NOT NULL	Orario di fine (es. 14:00:00)
+Note	VARCHAR(255)	NULL
+
+Tabella Medico -> NESSUNA MODIFICA
+
+la funzione:
+-La ricerca senza login funziona comunque: Nella vostra API per cercare i turni vi basta fare una JOIN tra TurnoMedico e Medico filtrando sui campi che avete già nella tabella Medico (es. Nome, Cognome o CodiceFiscale se già presente).
+
+-Il vostro codice è isolato: Scrivete le vostre API esclusivamente per leggere Medico (in sola lettura, senza modificarla) e per gestire TurnoMedico (inserimento, modifica, lettura, cancellazione).
+
+-Inserimento manuale dei turni per un medico, modifica e cancellazione 
+
+-Ricerca Pubblica Turni (Medico senza login): Form con ricerca per CodiceFiscale (o Nome + Cognome) che mostra il calendario con i turni del medico selezionato.
